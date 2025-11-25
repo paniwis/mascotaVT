@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamagotchi Moderno</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================================
+         MENÚ INICIAL
+    ================================== -->
+    <div id="start-menu" class="surface">
+        <h1 class="title">🐾 Tamagotchi</h1>
+        <h2 class="subtitle">Elige tu mascota</h2>
+
+        <div id="character-select" class="character-grid"></div>
+
+        <div class="input">
+            <input type="text" id="pet-name-input" required="" autocomplete="off">
+            <label for="pet-name-input">Nombre de la mascota</label>
+        </div>
+
+        <button id="start-btn" disabled class="fancy-btn">Iniciar</button>
+    </div>
+
+    <!-- ================================
+         JUEGO PRINCIPAL
+    ================================== -->
+    <main id="stage" class="hidden surface">
+
+        <header class="game-header">
+            <h1 id="game-title">🐾 Tu Tamagotchi</h1>
+            <div class="pet-stats-header">
+                <span class="stat-item">Edad: <strong id="ui-age">0s</strong></span>
+                <span class="stat-item">Fase: <strong id="ui-phase-header">-</strong></span>
+                <span class="stat-item">Salud: <strong id="ui-health-header">100</strong></span>
+            </div>
+            <button id="resetBtn" class="fancy-btn small">Reset</button>
+            <div id="clock"></div>
+        </header>
+
+        <section id="stage-grid">
+
+            <!-- ICONOS LATERALES -->
+            <nav id="edge-icons">
+                <button data-action="food" data-tooltip="Comida" class="icon-btn-img" style="background-image: url('assets/sprites/pierna-de-pollo.png');"></button>
+                <button data-action="snack" data-tooltip="Snack" class="icon-btn-img" style="background-image: url('assets/sprites/chocolate.png');"></button>
+                <button data-action="light" id="sleep-wake-btn" data-tooltip="Dormir" class="icon-btn-img" style="background-image: url('assets/sprites/cama.png');"></button>
+                <button data-action="game" data-tooltip="Jugar" class="icon-btn-img" style="background-image: url('assets/sprites/mando-de-juegos.png');"></button>
+                <button data-action="medicine" data-tooltip="Medicina" class="icon-btn-img" style="background-image: url('assets/sprites/pastillas.png');"></button>
+                <button data-action="toilet" data-tooltip="Baño" class="icon-btn-img" style="background-image: url('assets/sprites/ducha.png');"></button>
+                <button data-action="discipline" data-tooltip="Disciplina" class="icon-btn-img" style="background-image: url('assets/sprites/enojado.png');"></button>
+            </nav>
+
+            <!-- MASCOTA -->
+            <div id="center">
+                <div id="pet-container">
+                    <div id="pet-sprite"></div>
+                    <div id="message"></div>
+                </div>
+            </div>
+
+            <!-- PANEL DE ESTADO -->
+            <aside id="status-panel">
+                <h3>Estado</h3>
+
+                <label>Hambre <progress id="ui-hunger" max="100"></progress></label>
+                <label>Felicidad <progress id="ui-happiness" max="100"></progress></label>
+                <label>Salud <progress id="ui-health" max="100"></progress></label>
+                <label>Energía <progress id="ui-energy" max="100"></progress></label>
+                <label>Disciplina <progress id="ui-discipline" max="100"></progress></label>
+                <label>Peso <progress id="ui-weight" max="100"></progress></label>
+                <label>Suciedad <progress id="ui-dirt" max="10"></progress></label>
+            </aside>
+        </section>
+
+        <!-- MODAL PARA MINIJUEGOS -->
+        <div id="modal" class="hidden">
+            <div id="modal-content">
+                <button id="modal-close">✖</button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <style>
+        /* Estilo para el fondo de la habitación */
+        #pet-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: url('assets/sprites/fondohabitacion.png') center/cover no-repeat;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        #pet-sprite {
+            position: relative;
+            z-index: 2;
+        }
+        #message {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="js/observable.js"></script>
+    <script src="js/petFactory.js"></script>
+    <script src="js/pet.js"></script>
+    <script src="js/minigames.js"></script>
+    <script src="js/uiManager.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/game.js"></script>
+
+</body>
+</html>
